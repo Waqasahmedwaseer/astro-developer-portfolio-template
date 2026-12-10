@@ -48,7 +48,7 @@ What the numbers say:
 - Canonical, Open Graph and Twitter tags come from `src/layouts/Base.astro`.
 - `Person` JSON-LD is generated from `site.ts` and `social.ts`.
 - Case study pages are one URL per project, so each can rank for the project's own name and stack.
-- The demo is set to `noindex` on purpose. The demo has placeholder content, and indexing it would compete with the repository. Your own deployment should use `indexable: true`.
+- The demo is set to `noindex` on purpose. The demo shows one real portfolio, and indexing it would compete with the repository. Your own deployment should use `indexable: true`.
 
 ## On-page rules for your own portfolio
 
