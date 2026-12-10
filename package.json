@@ -7,8 +7,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "deploy": "astro build && wrangler deploy",
-    "shots": "node scripts/shoot.mjs",
-    "placeholders": "node scripts/placeholders.mjs"
+    "shots": "node scripts/shoot.mjs"
   },
   "dependencies": {
     "@phosphor-icons/core": "^2.1.1",

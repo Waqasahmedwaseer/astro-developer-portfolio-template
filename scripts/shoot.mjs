@@ -3,7 +3,7 @@
 import { chromium } from 'playwright';
 const [base, tag, widthArg, routeArg] = process.argv.slice(2);
 const widths = (widthArg || '390,1440').split(',').map(Number);
-const routes = routeArg ? routeArg.split(',') : ['/', '/about/', '/services/', '/services/frontend-development/', '/services/backend-development/', '/services/api-integration/', '/services/ai-integration-and-automation/', '/work/', '/work/helpdesk-ai/', '/work/shop-starter/', '/work/ai-lead-manager/', '/work/competitor-pricing-intelligence-hub/', '/work/customer-support-email-automation/', '/contact/', '/nope/'];
+const routes = routeArg ? routeArg.split(',') : ['/', '/about/', '/services/', '/services/websites-and-storefronts/', '/services/hosting-and-billing/', '/services/automation-and-ai/', '/services/seo-and-content-engines/', '/work/', '/work/waseerhost/', '/work/flowmaticx/', '/work/techriseups/', '/contact/', '/nope/'];
 const b = await chromium.launch({ channel: 'chromium', args: ['--disable-quic'] });
 for (const w of widths) {
   const ctx = await b.newContext({ viewport: { width: w, height: w < 500 ? 844 : w >= 1900 ? 1080 : 900 }, deviceScaleFactor: 1 });

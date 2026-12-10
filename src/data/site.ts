@@ -3,19 +3,19 @@
 export const SITE_URL = 'https://portfolio.wasevo.net';
 
 export const site = {
-  name: 'Sam Rivera',
+  name: 'Waqas Waseer',
   role: 'Full-stack developer',
-  roleLong: 'Full-stack developer and n8n automation builder',
+  roleLong: 'Full-stack developer, WHMCS and n8n automation builder',
   lang: 'en',
   // Demo build: keeps meta robots, X-Robots-Tag and robots.txt on noindex.
   // Set to true (and edit public/_headers) when you publish your own site.
   indexable: false,
-  availability: 'Open to freelance projects and full-time roles',
+  availability: 'Open to freelance projects and long-term work',
   email: 'hello@example.com',
   description:
-    'Open source developer portfolio template built with Astro and deployed on Cloudflare Workers. Showcase Next.js, FastAPI and n8n projects.',
+    'Open source developer portfolio template built with Astro and Cloudflare Workers, shown with the work of Waqas Waseer: hosting platforms, automation and content engines.',
   ogImage: '/og.jpg',
   themeColor: '#2a1626',
-  knowsAbout: ['React.js', 'Next.js', 'JavaScript', 'Python', 'FastAPI', 'PostgreSQL', 'MySQL', 'Gemini AI', 'n8n', 'REST APIs'],
-  copyright: '© 2026 Sam Rivera',
+  knowsAbout: ['Astro', 'Next.js', 'Laravel', 'PHP', 'WHMCS', 'n8n', 'Cloudflare Workers', 'REST APIs', 'SEO'],
+  copyright: '© 2026 Waqas Waseer',
 };

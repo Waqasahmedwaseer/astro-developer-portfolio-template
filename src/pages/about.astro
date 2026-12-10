@@ -12,7 +12,6 @@ import { about } from '../data/about';
 
 const p = pages.about;
 const x = about.experience;
-const e = about.education;
 ---
 <Base seo={p.seo}>
   <PageHero lines={p.hero.lines} lede={p.hero.lede} />
@@ -48,13 +47,6 @@ const e = about.education;
               <h3 class="entry__title">{x.title}</h3>
               <p>{x.summary}</p>
               <ul class="ticks">{x.points.map((pt) => <li><Icon name="check-circle" weight="duotone" />{pt}</li>)}</ul>
-            </div>
-          </li>
-          <li class="entry" data-reveal>
-            <p class="entry__when">{e.period}</p>
-            <div class="entry__body">
-              <h3 class="entry__title">{e.degree}</h3>
-              <p>{e.school}. {e.note}</p>
             </div>
           </li>
         </ol>

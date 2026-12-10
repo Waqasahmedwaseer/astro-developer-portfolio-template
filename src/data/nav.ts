@@ -1,5 +1,5 @@
 export const nav = {
-  home: { label: 'Sam Rivera', href: '/', aria: 'Sam Rivera, home' },
+  home: { label: 'Waqas Waseer', href: '/', aria: 'Waqas Waseer, home' },
   links: [
     { label: 'Home', href: '/' },
     { label: 'About', href: '/about/' },
