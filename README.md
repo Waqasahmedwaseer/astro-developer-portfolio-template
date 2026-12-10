@@ -1,8 +1,12 @@
-# Astro developer portfolio template
+# Developer portfolio template (Astro)
 
-A free, open source **developer portfolio template** built with Astro 7, GSAP and plain CSS. It builds to static HTML, scores near 100 on Lighthouse and deploys to Cloudflare Workers (free plan) with one command. Use it as a **GitHub portfolio template** for a full-stack, frontend, backend or automation developer.
+A free, open source **developer portfolio template** built with Astro, GSAP and plain CSS. It is a ready-made **portfolio website for developers**: five pages, a case study page for every project, and a layout that works on phones and desktops. It builds to static HTML, scores near 100 on Lighthouse and deploys to Cloudflare Workers (free plan) with one command.
+
+Use it as a **GitHub portfolio template** for a full-stack, frontend, backend or automation developer. Clone the repository, replace the sample content with yours and publish. No framework runtime, no backend, no cost to host.
 
 **Live demo:** https://portfolio.wasevo.net (shown with the work of Waqas Waseer)
+
+**Good for:** a free Astro portfolio, a full stack developer portfolio template, a portfolio website template on GitHub for freelancers, students and job seekers, and any open source portfolio template you want to fork and own.
 
 ![Desktop home page of the portfolio template](docs/preview-desktop.png)
 
@@ -102,4 +106,4 @@ Issues and pull requests are welcome. Good first contributions: a light theme, a
 
 ## Licence
 
-[MIT](LICENSE). The font files keep their own licences (Clash Grotesk and Switzer from Fontshare, ITF Free Font License). Read that licence before you reuse the font files outside this template.
+[MIT](LICENSE). This is an open source portfolio template: use it, change it and ship it for free. The font files keep their own licences (Clash Grotesk and Switzer from Fontshare, ITF Free Font License). Read that licence before you reuse the font files outside this template.
