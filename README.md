@@ -4,7 +4,9 @@ A free, open source **developer portfolio template** built with Astro 7, GSAP an
 
 **Live demo:** https://portfolio.wasevo.net (shown with the work of Waqas Waseer)
 
-![Preview of the portfolio home page](public/og.jpg)
+![Desktop home page of the portfolio template](docs/preview-desktop.png)
+
+<p align="center"><img src="docs/preview-mobile.png" alt="Mobile home page of the portfolio template" width="260"> &nbsp; <img src="docs/preview-screens.png" alt="Screens section showing a desktop and a phone screenshot" width="560"></p>
 
 ## What you get
 

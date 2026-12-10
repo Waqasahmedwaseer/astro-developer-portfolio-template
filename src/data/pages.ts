@@ -21,6 +21,14 @@ export const pages = {
       open: 'Read the case',
       more: { label: 'All projects', href: '/work/' },
     },
+    screens: {
+      title: 'Every site works on every screen',
+      intro: 'WaseerHost, one of my own projects, on a laptop and on a phone.',
+      desktopAlt: 'WaseerHost home page on a desktop screen',
+      mobileAlt: 'WaseerHost home page on a phone screen',
+      caption: 'Live screenshots of waseerhost.com',
+      cta: { label: 'Visit waseerhost.com', href: 'https://waseerhost.com' },
+    },
     about: {
       title: 'I learn by building things',
       text: 'I run my own hosting brands, so I build the whole chain: site, billing, servers and support.',

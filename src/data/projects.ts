@@ -10,7 +10,7 @@ export const projects = [
     tagline: 'Hosting site, client panel and support automation',
     summary: 'A hosting brand with a fast marketing site, a client panel on top of WHMCS and an AI chat for support.',
     cover: 'waseerhost',
-    coverAlt: 'WaseerHost home page with the headline Powerful Shared Hosting for Every Website and a plan comparison card',
+    coverAlt: 'WaseerHost home page with the headline Web hosting in Pakistan from PKR 300 a month and a man holding a tablet',
     tags: ['Next.js', 'WHMCS', 'Hetzner', 'Cloudflare'],
     links: [
       { label: 'Visit the live site', href: 'https://waseerhost.com', icon: 'globe' },
@@ -28,7 +28,8 @@ export const projects = [
     note: '',
     galleryTitle: 'The home page',
     gallery: [
-      { img: 'waseerhost', alt: 'WaseerHost home page', caption: 'waseerhost.com' },
+      { img: 'waseerhost', alt: 'WaseerHost home page on a desktop screen', caption: 'waseerhost.com on desktop' },
+      { img: 'waseerhost-mobile', alt: 'WaseerHost home page on a phone screen', caption: 'The same page on a phone' },
     ] as Shot[],
     stack: [
       { group: 'Frontend', items: ['Next.js', 'React', 'Tailwind CSS'] },

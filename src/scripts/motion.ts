@@ -109,16 +109,16 @@ function marquee() {
   });
 }
 
-function stack(blur: boolean) {
+function stack() {
   document.querySelectorAll<HTMLElement>('[data-stack]').forEach((root) => {
     const cards = gsap.utils.toArray<HTMLElement>('[data-stack-card]', root);
     cards.forEach((card, i) => {
       const next = cards[i + 1];
       if (!next) return;
       const depth = cards.length - 1 - i;
-      // As the next card rises over this one, this one settles back: smaller, dimmer, slightly soft.
+      // As the next card rises over this one, this one settles back: slightly smaller and dimmer. No blur, so screenshots stay sharp.
       gsap.to(card, {
-        scale: 1 - Math.min(depth, 4) * 0.022, ...(blur ? { filter: 'blur(4px) brightness(0.94)' } : {}), ease: 'none',
+        scale: 1 - Math.min(depth, 4) * 0.022, filter: 'brightness(0.95)', ease: 'none',
         scrollTrigger: { trigger: next, start: 'top bottom', end: () => `top ${parseFloat(getComputedStyle(next.parentElement!).top) || 100}px`, scrub: 0.4, invalidateOnRefresh: true },
       });
     });
@@ -161,7 +161,7 @@ function init() {
       reveals();
       marquee();
       parallax();
-      if (wide) stack(fine);
+      if (wide) stack();
       if (fine) magnetic();
       return () => teardown.splice(mark).forEach((fn) => fn());
     },

@@ -54,6 +54,21 @@ const n = p.hero.lines.length;
     </div>
   </section>
 
+  <section class="section section--l" aria-labelledby="screens-title">
+    <div class="container">
+      <div class="head head--center">
+        <h2 class="head__title" id="screens-title" data-split>{p.screens.title}</h2>
+        <p class="head__intro" data-reveal>{p.screens.intro}</p>
+      </div>
+      <figure class="devices" data-reveal>
+        <div class="devices__laptop"><Img src="waseerhost" alt={p.screens.desktopAlt} sizes="(max-width: 60rem) 92vw, 820px" widths={[640, 1000, 1600]} /></div>
+        <div class="devices__phone"><Img src="waseerhost-mobile" alt={p.screens.mobileAlt} sizes="(max-width: 60rem) 34vw, 260px" widths={[390, 780]} /></div>
+        <figcaption>{p.screens.caption}</figcaption>
+      </figure>
+      <div class="devices__cta"><Button href={p.screens.cta.href} label={p.screens.cta.label} variant="soft" /></div>
+    </div>
+  </section>
+
   <section class="section section--well" aria-label={p.work.title}>
     <div class="container">
       <SectionHead title={p.work.title} intro={p.work.intro} more={p.work.more} />
