@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { pages } from '../data/pages';
+import { site } from '../data/site';
+import { social } from '../data/social';
+
+const p = pages.contact;
+const f = p.form;
+---
+<Base seo={p.seo} close={false}>
+  <PageHero lines={p.hero.lines} lede={p.hero.lede} />
+  <section class="section" aria-label={p.channelsTitle}>
+    <div class="container contact">
+      <div>
+        <h2 class="head__title head" data-split>{p.channelsTitle}</h2>
+        <ul class="rows">
+          {social.map((s) => (
+            <li data-reveal>
+              <a class="row channel" href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                <Icon name={s.icon} weight="duotone" class="row__icon" />
+                <div class="row__main">
+                  <h3 class="row__title">{s.handle}</h3>
+                  <p class="row__text">{s.label}. {s.note}.</p>
+                </div>
+                <span class="row__go"><Icon name="arrow-up-right" /></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <form class="form" data-mailto={site.email} data-subject={f.subject} data-invalid={f.invalid} data-opened={f.opened} novalidate>
+        <h2 class="form__title">{f.title}</h2>
+        <div class="form__row">
+          <div class="field"><label for="f-name">{f.name}</label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">{f.email}</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required /></div>
+        </div>
+        <div class="field"><label for="f-message">{f.message}</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
+        <p class="form__note">{f.note}</p>
+        <button class="btn" type="submit"><span class="btn__label">{f.submit}</span><span class="btn__chip"><Icon name="paper-plane-tilt" /></span></button>
+        <p class="form__help" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>

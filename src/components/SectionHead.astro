@@ -1,0 +1,13 @@
+---
+import Button from './Button.astro';
+
+interface Props { title: string; intro?: string; more?: { label: string; href: string } }
+const { title, intro, more } = Astro.props;
+---
+<div class:list={['head', more && 'head--row']}>
+  <div class="head__text">
+    <h2 class="head__title" data-split>{title}</h2>
+    {intro && <p class="head__intro" data-reveal>{intro}</p>}
+  </div>
+  {more && <Button href={more.href} label={more.label} variant="soft" />}
+</div>

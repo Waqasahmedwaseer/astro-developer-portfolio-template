@@ -1,0 +1,18 @@
+---
+import Rise from './Rise.astro';
+
+interface Props { lines: string[]; lede?: string }
+const { lines, lede } = Astro.props;
+---
+<section class="phero">
+  <div class="container">
+    <slot name="before" />
+    <div class="phero__grid">
+      <h1 class="phero__title"><Rise lines={lines} /></h1>
+      <div class="phero__side">
+        {lede && <p class="phero__lede" data-enter style={`--i:${lines.length + 1}`}>{lede}</p>}
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import Close from '../components/Close.astro';
+import { site, SITE_URL } from '../data/site';
+import { social } from '../data/social';
+import { about } from '../data/about';
+import { absolute } from '../lib/url';
+
+interface Props { seo: { title: string; description: string }; home?: boolean; close?: boolean; image?: string }
+const { seo, home = false, close = true, image = site.ogImage } = Astro.props;
+const title = home ? seo.title : `${seo.title} | ${site.name}`;
+const canonical = absolute(Astro.url.pathname);
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: site.role,
+  description: site.description,
+  url: SITE_URL,
+  image: absolute(site.ogImage),
+  email: `mailto:${site.email}`,
+  sameAs: social.filter((s) => s.id === 'linkedin' || s.id === 'github').map((s) => s.href),
+  knowsAbout: site.knowsAbout,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: about.education.school },
+};
+---
+<!doctype html>
+<html lang={site.lang} id="top">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={canonical} />
+    {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={site.themeColor} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/clash-grotesk-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-var.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content={home ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={absolute(image)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={absolute(image)} />
+    <script is:inline>(function () { var mark = function () { document.documentElement.classList.add('js'); }; mark(); document.addEventListener('astro:after-swap', mark); })();</script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(person)} />
+    <ClientRouter />
+    <style is:global>html { overflow-x: clip; } body { overflow-x: clip; }</style>
+  </head>
+  <body>
+    <Nav />
+    <main id="main">
+      <slot />
+      {close && <Close />}
+    </main>
+    <Footer />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
+  </body>
+</html>

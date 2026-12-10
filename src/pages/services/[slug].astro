@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Chips from '../../components/Chips.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceRows from '../../components/ServiceRows.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { pages } from '../../data/pages';
+import { services } from '../../data/services';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service: s } = Astro.props;
+const d = pages.services.detail;
+const related = s.projects.map((slug) => projects.find((p) => p.slug === slug)!).slice(0, 2);
+const words = s.title.split(' ');
+const cut = Math.ceil(words.length / 2);
+const lines = words.length > 2 ? [words.slice(0, cut).join(' '), words.slice(cut).join(' ')] : [s.title];
+---
+<Base seo={{ title: s.title, description: `${s.short} ${s.lede}` }}>
+  <PageHero lines={lines} lede={s.lede}>
+    <Fragment slot="before">
+      <a class="link phero__back" href={d.back.href}><Icon name="arrow-left" />{d.back.label}</a>
+      <Icon name={s.icon} weight="duotone" class="phero__icon" />
+    </Fragment>
+    <Button href={pages.cta.primary.href} label={pages.cta.primary.label} />
+  </PageHero>
+
+  <section class="section" aria-label={d.coversTitle}>
+    <div class="container split">
+      <div class="split__aside">
+        <h2 class="head__title" data-split>{d.coversTitle}</h2>
+      </div>
+      <ul class="covers">
+        {s.covers.map((c) => (
+          <li data-reveal>
+            <h3 class="covers__title">{c.title}</h3>
+            <p class="covers__text">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-label={d.toolsTitle}>
+    <div class="container split">
+      <div class="split__aside">
+        <h2 class="head__title" data-split>{d.toolsTitle}</h2>
+      </div>
+      <Chips items={s.tools} />
+    </div>
+  </section>
+
+  <section class="section section--well section--l" aria-label={d.projectsTitle}>
+    <div class="container">
+      <SectionHead title={d.projectsTitle} more={pages.home.work.more} />
+      <div class="wgrid">
+        {related.length === 1 ? <ProjectCard project={related[0]} wide /> : related.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--l" aria-label={d.othersTitle}>
+    <div class="container">
+      <SectionHead title={d.othersTitle} />
+      <ServiceRows exclude={s.slug} brief />
+    </div>
+  </section>
+</Base>

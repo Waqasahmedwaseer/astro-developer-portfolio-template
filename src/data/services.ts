@@ -1,0 +1,63 @@
+// One entry per service. The detail page at /services/<slug>/ renders from this file.
+export const services = [
+  {
+    slug: 'frontend-development',
+    icon: 'browsers',
+    title: 'Frontend development',
+    short: 'Responsive interfaces built with React and Next.js.',
+    lede: 'Screens people can use on any device, built in React and Next.js.',
+    covers: [
+      { title: 'Role-based dashboards', text: 'HelpDesk AI has separate admin, agent and customer views.' },
+      { title: 'Storefront flows', text: 'Product lists, category filters, product pages and a cart.' },
+      { title: 'State and data', text: 'Zustand and TanStack Query, with Axios for requests.' },
+      { title: 'Validated forms', text: 'Zod schemas validate what a form sends.' },
+    ],
+    tools: ['React.js', 'Next.js', 'JavaScript', 'Tailwind CSS', 'Zustand', 'TanStack Query', 'Zod', 'Vite'],
+    projects: ['helpdesk-ai', 'shop-starter'],
+  },
+  {
+    slug: 'backend-development',
+    icon: 'hard-drives',
+    title: 'Backend development',
+    short: 'REST APIs and database logic written in Python with FastAPI.',
+    lede: 'The API and the database behind the screen, written in FastAPI.',
+    covers: [
+      { title: 'REST endpoints', text: 'FastAPI routes that the React front end calls.' },
+      { title: 'Database models', text: 'SQLAlchemy models, with Alembic handling migrations.' },
+      { title: 'PostgreSQL and MySQL', text: 'The two relational databases I use most.' },
+      { title: 'Access control', text: 'JWT in HttpOnly cookies and role-based permissions.' },
+    ],
+    tools: ['Python', 'FastAPI', 'SQLAlchemy', 'Alembic', 'PostgreSQL', 'MySQL', 'JWT'],
+    projects: ['helpdesk-ai'],
+  },
+  {
+    slug: 'api-integration',
+    icon: 'plugs-connected',
+    title: 'API integration',
+    short: 'JWT-secured REST APIs wired into React front ends through Axios.',
+    lede: 'Front ends, backends and outside services talking to each other.',
+    covers: [
+      { title: 'Authenticated requests', text: 'React calls JWT-secured endpoints through Axios.' },
+      { title: 'Third-party data', text: 'The store reads its whole catalogue from the DummyJSON API.' },
+      { title: 'Signed webhooks', text: 'HelpDesk AI sends a signed ticket.created event to n8n.' },
+      { title: 'Failure handling', text: 'Workflows send an alert when an API request fails.' },
+    ],
+    tools: ['REST APIs', 'Axios', 'JWT authentication', 'Webhooks', 'JSON', 'Postman'],
+    projects: ['shop-starter', 'helpdesk-ai', 'customer-support-email-automation'],
+  },
+  {
+    slug: 'ai-integration-and-automation',
+    icon: 'robot',
+    title: 'AI integration and automation',
+    short: 'Gemini-powered features and n8n workflows connected through webhooks.',
+    lede: 'Gemini inside the product, and n8n workflows doing the repeat work.',
+    covers: [
+      { title: 'Ticket triage', text: 'Gemini suggests a category, priority and summary for each ticket.' },
+      { title: 'Reply drafts', text: 'An agent edits the AI draft and decides what gets sent.' },
+      { title: 'n8n workflows', text: 'Google Sheets, Gmail and REST APIs joined in one flow.' },
+      { title: 'Reports and alerts', text: 'Emailed market reports, plus a notice when a run fails.' },
+    ],
+    tools: ['Gemini AI', 'n8n', 'Webhooks', 'Google Sheets', 'Gmail', 'Prompt engineering'],
+    projects: ['ai-lead-manager', 'competitor-pricing-intelligence-hub', 'customer-support-email-automation'],
+  },
+];

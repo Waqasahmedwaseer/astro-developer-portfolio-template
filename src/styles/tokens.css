@@ -1,0 +1,45 @@
+:root {
+  /* Spacing scale */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-ml: 20px; --space-lg: 24px; --space-lx: 32px; --space-xl: 40px; --space-xxl: 48px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  /* Type scale */
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem;
+  --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --text-title: clamp(1.25rem, 0.7vw + 1rem, 1.625rem);
+  --text-section: clamp(2rem, 2.4vw + 1rem, 3rem);
+  --text-display-s: clamp(2.25rem, 3.4vw + 1rem, 3.75rem);
+  --text-display: clamp(2.5rem, 4.6vw + 1rem, 4.75rem);
+  --text-hero: clamp(2.375rem, 5.4vw, 4.75rem);
+  --hero-portrait-w: calc(min(100svh - 290px, 560px) * 0.8);
+  --tracking-display: -0.025em;
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-enter: 900ms;
+  /* Layout */
+  --container: 1248px; --gutter: 24px; --gap-columns: 24px; --nav-h: 60px; --nav-top: 12px;
+  --section-y: 64px; --section-y-l: 96px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+  /* Colour: palette (ink #17141A, plum #7A2E65, greys #615B68 #E5E0E8 #F8F7F9), set in OKLCH */
+  --color-paper: oklch(97.6% 0.005 320); --color-paper-2: oklch(94.6% 0.009 320); --color-paper-3: oklch(91% 0.014 320);
+  --color-raised: oklch(99.2% 0.003 320);
+  --color-ink: oklch(19.5% 0.018 315); --color-ink-2: oklch(38% 0.024 315); --color-muted: oklch(47% 0.022 315);
+  --color-rule: oklch(88.5% 0.012 320);
+  --color-accent: oklch(41% 0.135 342); --color-accent-ink: oklch(97% 0.012 342); --color-accent-soft: oklch(80% 0.1 342);
+  --color-focus: oklch(45% 0.2 342);
+  --color-field: oklch(21% 0.052 338); --color-field-2: oklch(27.5% 0.066 338); --color-field-3: oklch(34% 0.075 338);
+  --color-field-ink: oklch(96% 0.01 335); --color-field-muted: oklch(80% 0.03 335); --color-field-rule: oklch(36% 0.06 338);
+  --color-plum: oklch(41% 0.135 342); --color-plum-2: oklch(47% 0.14 342); --color-plum-ink: oklch(97% 0.012 342); --color-plum-muted: oklch(88% 0.045 342);
+  --color-shade: oklch(19.5% 0.018 315 / 0.08); --color-shade-2: oklch(19.5% 0.018 315 / 0.16);
+  --color-glass: oklch(97.6% 0.005 320 / 0.82); --color-glass-field: oklch(21% 0.052 338 / 0.72); --color-scrim: oklch(21% 0.052 338 / 0.5);
+  --mask-on: oklch(20% 0.01 320); --mask-off: oklch(20% 0.01 320 / 0);
+  --color-error: oklch(48% 0.19 27); --color-success: oklch(45% 0.12 150);
+  /* Type */
+  --font-display: "Clash Grotesk", "Clash Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Switzer", "Switzer Fallback", ui-sans-serif, system-ui, sans-serif;
+  /* One radius system: pills for controls, chips and the nav; cards one step; media inside cards concentric */
+  --radius-pill: 999px; --radius-panel: 28px; --radius-card: 24px; --radius-media: 14px; --radius-input: 14px;
+  --rule-hair: 1px;
+  --shadow-nav: 0 1px 2px var(--color-shade), 0 12px 32px -16px var(--color-shade-2);
+  --control-h: 48px; --control-h-s: 40px;
+}
+@media (max-width: 60rem) { :root { --gutter: 20px; --section-y: 56px; --section-y-l: 72px; } }
+@media (max-width: 40rem) { :root { --gutter: 16px; --section-y: 48px; --section-y-l: 64px; --gap-columns: 16px; --nav-h: 56px; --nav-top: 8px; --radius-panel: 22px; --radius-card: 20px; } }

@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+import { about } from '../data/about';
+
+interface Props { wide?: boolean }
+const { wide = false } = Astro.props;
+---
+<dl class:list={['facts', wide && 'facts--4']} data-reveal>
+  {about.facts.map((f) => (
+    <div class="fact">
+      <Icon name={f.icon} weight="duotone" class="fact__icon" />
+      <dt class="fact__label">{f.label}{f.meta && `, ${f.meta}`}</dt>
+      <dd class="fact__value">{f.value}</dd>
+    </div>
+  ))}
+</dl>

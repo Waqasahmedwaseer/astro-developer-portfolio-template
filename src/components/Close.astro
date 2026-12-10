@@ -1,0 +1,25 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { pages } from '../data/pages';
+import { site } from '../data/site';
+import { social } from '../data/social';
+
+const c = pages.cta;
+const others = social.filter((s) => s.id !== 'email');
+---
+<section class="close on-plum" aria-labelledby="close-title">
+  <div class="close__panel">
+    <div class="container close__grid">
+      <h2 class="close__title" id="close-title" data-split>{c.title}</h2>
+      <div class="close__side" data-reveal>
+        <p class="close__text">{c.text}</p>
+        <a class="close__mail" href={`mailto:${site.email}`}>{site.email}</a>
+        <div class="actions">
+          <Button href={c.primary.href} label={c.primary.label} />
+          {others.map((s) => <a class="iconbtn" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" data-magnetic><Icon name={s.icon} /></a>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

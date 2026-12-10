@@ -1,0 +1,8 @@
+---
+// A heading set as explicit lines; each line rises from behind a clip on load (CSS only).
+interface Props { lines: string[]; start?: number }
+const { lines, start = 0 } = Astro.props;
+---
+{lines.map((line, i) => (
+  <span class="line"><span class="line__in" style={`--i:${start + i}`}>{line}{i < lines.length - 1 ? ' ' : ''}</span></span>
+))}

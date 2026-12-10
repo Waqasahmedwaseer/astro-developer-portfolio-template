@@ -1,0 +1,11 @@
+---
+import { Picture } from 'astro:assets';
+import { image } from '../lib/images';
+
+interface Props { src: string; alt: string; sizes: string; widths?: number[]; priority?: boolean; class?: string }
+const { src, alt, sizes, widths = [480, 800, 1200, 1600], priority = false, class: cls } = Astro.props;
+const meta = image(src);
+const fit = widths.filter((w) => w <= meta.width);
+if (!fit.includes(meta.width) && meta.width < Math.max(...widths)) fit.push(meta.width);
+---
+<Picture src={meta} alt={alt} formats={['avif']} fallbackFormat="webp" widths={fit} sizes={sizes} quality={62} loading={priority ? 'eager' : 'lazy'} decoding={priority ? 'sync' : 'async'} fetchpriority={priority ? 'high' : undefined} class={cls} />

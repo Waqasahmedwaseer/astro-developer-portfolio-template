@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Facts from '../components/Facts.astro';
+import SkillLayers from '../components/SkillLayers.astro';
+import { pages } from '../data/pages';
+import { about } from '../data/about';
+
+const p = pages.about;
+const x = about.experience;
+const e = about.education;
+---
+<Base seo={p.seo}>
+  <PageHero lines={p.hero.lines} lede={p.hero.lede} />
+
+  <section class="section" aria-label={p.factsTitle}>
+    <div class="container intro">
+      <div class="frame frame--portrait" data-parallax data-enter-media><Img src="portrait" alt={p.portraitAlt} sizes="(max-width: 60rem) 92vw, 480px" widths={[480, 800, 1086]} priority /></div>
+      <div class="intro__copy">
+        {about.bio.map((line) => <p data-reveal>{line}</p>)}
+        <ul class="chips" data-reveal aria-label={p.strengthsTitle}>
+          {about.strengths.map((s) => <li class="chip"><Icon name={s.icon} weight="duotone" />{s.label}</li>)}
+        </ul>
+        <Button href={pages.home.hero.primary.href} label={pages.home.hero.primary.label} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label={p.factsTitle}>
+    <div class="container">
+      <SectionHead title={p.factsTitle} />
+      <Facts wide />
+    </div>
+  </section>
+
+  <section class="section section--well section--l" aria-label={p.experienceTitle}>
+    <div class="container">
+      <SectionHead title={p.experienceTitle} />
+      <div class="timeline">
+        <ol class="timeline__list">
+          <li class="entry" data-reveal>
+            <p class="entry__when">{x.period}</p>
+            <div class="entry__body">
+              <h3 class="entry__title">{x.title}</h3>
+              <p>{x.summary}</p>
+              <ul class="ticks">{x.points.map((pt) => <li><Icon name="check-circle" weight="duotone" />{pt}</li>)}</ul>
+            </div>
+          </li>
+          <li class="entry" data-reveal>
+            <p class="entry__when">{e.period}</p>
+            <div class="entry__body">
+              <h3 class="entry__title">{e.degree}</h3>
+              <p>{e.school}. {e.note}</p>
+            </div>
+          </li>
+        </ol>
+        <figure class="shot" data-reveal>
+          <div class="frame"><Img src={x.image} alt={x.imageAlt} sizes="(max-width: 60rem) 360px, 400px" widths={[400, 800]} /></div>
+          <figcaption>{x.caption}</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--l" aria-label={p.skillsTitle}>
+    <div class="container">
+      <SectionHead title={p.skillsTitle} />
+      <SkillLayers />
+    </div>
+  </section>
+
+  <section class="section" aria-label={p.credentialsTitle}>
+    <div class="container">
+      <SectionHead title={p.credentialsTitle} intro={p.credentialsIntro} />
+      <ul class="creds">
+        {about.credentials.map((c) => (
+          <li class="cred" data-reveal>
+            <Icon name={c.icon} weight="duotone" />
+            <h3 class="cred__title">{c.title}</h3>
+            <p class="cred__note">{c.kind}. {c.note}.</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+
+interface Props { items: string[]; label: string; pause: string; play: string }
+const { items, label, pause, play } = Astro.props;
+---
+<div class="marquee" data-marquee>
+  <div class="marquee__view">
+    <div class="marquee__track" data-marquee-track>
+      <ul class="marquee__group" aria-label={label}>
+        {items.map((item) => <li class="marquee__item">{item}<Icon name="asterisk-simple" /></li>)}
+      </ul>
+      {[1, 2, 3].map(() => (
+        <ul class="marquee__group" aria-hidden="true">
+          {items.map((item) => <li class="marquee__item">{item}<Icon name="asterisk-simple" /></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+  <button class="iconbtn marquee__toggle" type="button" data-marquee-toggle data-pause-label={pause} data-play-label={play} aria-label={pause}>
+    <Icon name="pause" class="icon--pause" /><Icon name="play" class="icon--play" />
+  </button>
+</div>

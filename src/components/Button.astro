@@ -1,0 +1,12 @@
+---
+import Icon from './Icon.astro';
+import { pages } from '../data/pages';
+
+interface Props { href: string; label: string; variant?: 'primary' | 'soft'; size?: 'm' | 's'; icon?: string; magnetic?: boolean; class?: string }
+const { href, label, variant = 'primary', size = 'm', icon = 'arrow-up-right', magnetic = true, class: cls = '' } = Astro.props;
+const external = /^https?:/.test(href);
+---
+<a class:list={['btn', variant === 'soft' && 'btn--soft', size === 's' && 'btn--s', cls]} href={href} data-magnetic={magnetic ? '' : undefined} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+  <span class="btn__label">{label}{external && <span class="visually-hidden"> ({pages.ui.external})</span>}</span>
+  <span class="btn__chip"><Icon name={icon} /></span>
+</a>

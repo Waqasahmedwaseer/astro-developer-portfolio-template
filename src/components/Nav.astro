@@ -1,0 +1,39 @@
+---
+import Icon from './Icon.astro';
+import Button from './Button.astro';
+import { nav } from '../data/nav';
+import { social } from '../data/social';
+import { isCurrent } from '../lib/url';
+
+const { pathname } = Astro.url;
+const current = (href: string) => (isCurrent(href, pathname) ? 'page' : undefined);
+---
+<a class="skip" href="#main">{nav.skip}</a>
+<header class="nav" data-nav>
+  <div class="nav__backdrop" data-nav-backdrop></div>
+  <div class="nav__bar">
+    <a class="nav__brand" href={nav.home.href} aria-label={nav.home.aria}>{nav.home.label}</a>
+    <nav class="nav__links" aria-label={nav.menu.label}>
+      <ul class="nav__list">
+        {nav.links.map((link) => <li><a class="nav__link" href={link.href} aria-current={current(link.href)}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="nav__end">
+      <Button href={nav.cta.href} label={nav.cta.label} size="s" />
+      <button class="iconbtn nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle data-open-label={nav.menu.open} data-close-label={nav.menu.close} aria-label={nav.menu.open}>
+        <Icon name="list" class="icon--open" /><Icon name="x" class="icon--close" />
+      </button>
+    </div>
+  </div>
+  <div class="nav__sheet" id="site-menu" data-nav-sheet>
+    <ul class="nav__sheet-list">
+      {nav.links.map((link) => <li><a class="nav__sheet-link" href={link.href} aria-current={current(link.href)}>{link.label}<Icon name="arrow-up-right" /></a></li>)}
+    </ul>
+    <div class="nav__sheet-foot">
+      <ul class="nav__sheet-social">
+        {social.map((s) => <li><a class="iconbtn" href={s.href} aria-label={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}><Icon name={s.icon} /></a></li>)}
+      </ul>
+      <Button href={nav.cta.href} label={nav.cta.label} size="s" magnetic={false} />
+    </div>
+  </div>
+</header>

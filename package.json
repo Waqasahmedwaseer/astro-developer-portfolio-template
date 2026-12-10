@@ -1,0 +1,38 @@
+{
+  "name": "devfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && wrangler deploy",
+    "shots": "node scripts/shoot.mjs",
+    "placeholders": "node scripts/placeholders.mjs"
+  },
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "astro": "^7.3.5",
+    "gsap": "^3.15.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0",
+    "puppeteer-core": "^26.0.0",
+    "sharp": "^0.34.0",
+    "wrangler": "^4.0.0"
+  },
+  "description": "Open source developer portfolio template built with Astro 7, GSAP and Cloudflare Workers.",
+  "license": "MIT",
+  "keywords": [
+    "portfolio",
+    "developer-portfolio",
+    "portfolio-template",
+    "astro",
+    "astro-template",
+    "cloudflare-workers",
+    "github-portfolio",
+    "full-stack-developer",
+    "n8n",
+    "open-source"
+  ]
+}

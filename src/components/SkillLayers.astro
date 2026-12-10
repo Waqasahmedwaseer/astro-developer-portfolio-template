@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import Chips from './Chips.astro';
+import { skills } from '../data/skills';
+---
+<dl class="deflist">
+  {skills.groups.map((g) => (
+    <div data-reveal>
+      <dt><Icon name={g.icon} weight="duotone" />{g.title}</dt>
+      <dd><Chips items={g.items} /></dd>
+    </div>
+  ))}
+</dl>

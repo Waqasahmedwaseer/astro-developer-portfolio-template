@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import Rise from '../components/Rise.astro';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Img from '../components/Img.astro';
+import Marquee from '../components/Marquee.astro';
+import SectionHead from '../components/SectionHead.astro';
+import ServiceRows from '../components/ServiceRows.astro';
+import ProjectStack from '../components/ProjectStack.astro';
+import Facts from '../components/Facts.astro';
+import { pages } from '../data/pages';
+import { site } from '../data/site';
+import { social } from '../data/social';
+import { skills } from '../data/skills';
+
+const p = pages.home;
+const n = p.hero.lines.length;
+---
+<Base seo={p.seo} home>
+  <section class="hero on-field">
+    <div class="hero__panel">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__title"><Rise lines={p.hero.lines} /></h1>
+          <p class="hero__lede" data-enter style={`--i:${n + 1}`}>{p.hero.lede}</p>
+          <div class="actions" data-enter style={`--i:${n + 2}`}>
+            <Button href={p.hero.primary.href} label={p.hero.primary.label} />
+            <Button href={p.hero.secondary.href} label={p.hero.secondary.label} variant="soft" icon="envelope-simple" />
+          </div>
+          <ul class="hero__social" data-enter style={`--i:${n + 3}`}>
+            {social.filter((s) => s.id !== 'email').map((s) => <li><a class="iconbtn" href={s.href} aria-label={s.label} target="_blank" rel="noopener noreferrer" data-magnetic><Icon name={s.icon} /></a></li>)}
+          </ul>
+        </div>
+        <figure class="hero__figure" data-enter-media>
+          <div class="hero__media" data-parallax><Img src="portrait" alt={p.hero.portraitAlt} sizes="(max-width: 44rem) 94vw, 448px" widths={[448, 720, 896]} priority /></div>
+          <figcaption class="hero__status" data-enter style={`--i:${n + 4}`}><Icon name="seal-check" weight="duotone" />{site.availability}</figcaption>
+        </figure>
+      </div>
+      <Marquee items={skills.core} label={p.marquee.label} pause={p.marquee.pause} play={p.marquee.play} />
+    </div>
+  </section>
+
+  <section class="section section--l" aria-labelledby="services-title">
+    <div class="container split">
+      <div class="split__aside">
+        <div class="head">
+          <h2 class="head__title" id="services-title" data-split>{p.services.title}</h2>
+          <p class="head__intro" data-reveal>{p.services.intro}</p>
+        </div>
+        <Button href={p.services.more.href} label={p.services.more.label} variant="soft" />
+      </div>
+      <ServiceRows max={2} brief />
+    </div>
+  </section>
+
+  <section class="section section--well" aria-label={p.work.title}>
+    <div class="container">
+      <SectionHead title={p.work.title} intro={p.work.intro} more={p.work.more} />
+      <ProjectStack />
+    </div>
+  </section>
+
+  <section class="section section--l" aria-label={p.about.title}>
+    <div class="container split">
+      <div class="split__aside">
+        <div class="head">
+          <h2 class="head__title" data-split>{p.about.title}</h2>
+          <p class="head__intro" data-reveal>{p.about.text}</p>
+        </div>
+        <Button href={p.about.more.href} label={p.about.more.label} variant="soft" />
+      </div>
+      <Facts />
+    </div>
+  </section>
+</Base>

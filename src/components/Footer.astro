@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { nav } from '../data/nav';
+import { social } from '../data/social';
+import { site } from '../data/site';
+import { pages } from '../data/pages';
+
+const f = pages.footer;
+---
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__mast">
+        <a class="footer__mark" href={nav.home.href} aria-label={nav.home.aria}>{site.name}</a>
+        <p class="footer__line">{f.line}</p>
+      </div>
+      <nav aria-label={f.navTitle}>
+        <h2 class="footer__title">{f.navTitle}</h2>
+        <ul class="footer__list">{nav.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+      </nav>
+      <div>
+        <h2 class="footer__title">{f.socialTitle}</h2>
+        <ul class="footer__list">
+          {social.map((s) => <li><a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener noreferrer' : undefined}><Icon name={s.icon} />{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__base">
+      <p>{site.copyright}</p>
+      <a class="link" href="#top"><Icon name="arrow-up" />{f.top}</a>
+    </div>
+  </div>
+</footer>

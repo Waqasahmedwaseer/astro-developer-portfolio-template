@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Button from '../../components/Button.astro';
+import Icon from '../../components/Icon.astro';
+import Img from '../../components/Img.astro';
+import Chips from '../../components/Chips.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import { pages } from '../../data/pages';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({ params: { slug: project.slug }, props: { project, next: projects[(i + 1) % projects.length] } }));
+}
+const { project: p, next } = Astro.props;
+const d = pages.work.detail;
+const words = p.title.split(' ');
+const cut = Math.ceil(words.length / 2);
+const lines = words.length > 2 ? [words.slice(0, cut).join(' '), words.slice(cut).join(' ')] : [p.title];
+const [first, ...rest] = p.links;
+---
+<Base seo={{ title: p.title, description: p.summary }}>
+  <PageHero lines={lines} lede={p.summary}>
+    <a slot="before" class="link phero__back" href={d.back.href}><Icon name="arrow-left" />{d.back.label}</a>
+    <div class="actions" data-enter style="--i:4">
+      <Button href={first.href} label={first.label} icon={first.icon} />
+      {rest.map((l) => <Button href={l.href} label={l.label} icon={l.icon} variant="soft" />)}
+    </div>
+  </PageHero>
+
+  <section class="section" aria-label={p.coverAlt}>
+    <div class="container">
+      <div class="frame frame--cover" data-enter-media><Img src={p.cover} alt={p.coverAlt} sizes="(max-width: 78rem) 94vw, 1200px" widths={[640, 1200, 1900]} priority /></div>
+    </div>
+  </section>
+
+  <section class="section" aria-label={p.stepsTitle}>
+    <div class="container split">
+      <div class="split__aside">
+        <div class="head">
+          <h2 class="head__title" data-split>{p.stepsTitle}</h2>
+          <p class="head__intro" data-reveal>{p.overview}</p>
+        </div>
+      </div>
+      <div class="split__main">
+        <ol class="steps">
+          {p.steps.map((s) => (
+            <li data-reveal>
+              <h3 class="steps__title">{s.title}</h3>
+              <p class="steps__text">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+        {p.note && <p class="note" data-reveal><Icon name="hand-palm" weight="duotone" />{p.note}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--well section--l" aria-label={p.galleryTitle}>
+    <div class="container">
+      <SectionHead title={p.galleryTitle} />
+      <div class="gallery">
+        {p.gallery.map((g) => (
+          <figure class="shot" data-reveal>
+            <div class="frame"><Img src={g.img} alt={g.alt} sizes="(max-width: 40rem) 92vw, (max-width: 78rem) 46vw, 590px" widths={[480, 800, 1200]} /></div>
+            <figcaption>{g.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--l" aria-label={d.stackTitle}>
+    <div class="container">
+      <SectionHead title={d.stackTitle} />
+      <dl class="deflist">
+        {p.stack.map((g) => (
+          <div data-reveal>
+            <dt>{g.group}</dt>
+            <dd><Chips items={g.items} /></dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-label={d.nextLabel}>
+    <div class="container">
+      <article class="next on-field" data-reveal>
+        <div class="next__copy">
+          <h2 class="next__title"><a href={`/work/${next.slug}/`}>{next.title}</a></h2>
+          <p class="next__label">{d.nextLabel}</p>
+        </div>
+        <div class="card__media"><Img src={next.cover} alt={next.coverAlt} sizes="(max-width: 60rem) 92vw, 480px" widths={[480, 800]} /></div>
+      </article>
+    </div>
+  </section>
+</Base>

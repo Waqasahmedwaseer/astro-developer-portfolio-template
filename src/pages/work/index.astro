@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { pages } from '../../data/pages';
+import { projects } from '../../data/projects';
+
+const p = pages.work;
+---
+<Base seo={p.seo}>
+  <PageHero lines={p.hero.lines} lede={p.hero.lede} />
+  <section class="section" aria-label={p.seo.title}>
+    <div class="container wgrid">
+      {projects.map((project, i) => <ProjectCard project={project} wide={i === 0} priority={i === 0} />)}
+    </div>
+  </section>
+</Base>

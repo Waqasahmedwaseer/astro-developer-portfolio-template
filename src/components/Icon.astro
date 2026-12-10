@@ -1,0 +1,11 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+
+// Phosphor icons, inlined at build time. Only the icons a page uses reach the HTML.
+interface Props { name: string; weight?: 'regular' | 'duotone'; class?: string; label?: string }
+const { name, weight = 'regular', class: cls = '', label } = Astro.props;
+const file = path.join(process.cwd(), 'node_modules/@phosphor-icons/core/assets', weight, weight === 'regular' ? `${name}.svg` : `${name}-${weight}.svg`);
+const inner = fs.readFileSync(file, 'utf8').replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+---
+<svg class:list={['icon', cls]} viewBox="0 0 256 256" fill="currentColor" aria-hidden={label ? undefined : 'true'} role={label ? 'img' : undefined} aria-label={label} set:html={inner} />

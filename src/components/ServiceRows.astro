@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import Chips from './Chips.astro';
+import { services } from '../data/services';
+
+interface Props { exclude?: string; max?: number; brief?: boolean }
+const { exclude, max = 4, brief = false } = Astro.props;
+const list = services.filter((s) => s.slug !== exclude);
+---
+<ul class="rows">
+  {list.map((s) => (
+    <li data-reveal>
+      <a class="row" href={`/services/${s.slug}/`}>
+        <Icon name={s.icon} weight="duotone" class="row__icon" />
+        <div class="row__main">
+          <h3 class="row__title">{s.title}</h3>
+          {!brief && <p class="row__text">{s.short}</p>}
+        </div>
+        <Chips items={s.tools.slice(0, max)} />
+        <span class="row__go"><Icon name="arrow-up-right" /></span>
+      </a>
+    </li>
+  ))}
+</ul>

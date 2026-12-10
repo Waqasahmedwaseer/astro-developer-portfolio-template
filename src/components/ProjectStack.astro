@@ -1,0 +1,29 @@
+---
+import Img from './Img.astro';
+import Chips from './Chips.astro';
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+import { projects } from '../data/projects';
+import { pages } from '../data/pages';
+
+// Card surfaces cycle through the palette so each layer of the stack reads as its own sheet.
+const surfaces = ['on-field', '', 'on-plum', 'pcard--tint', 'on-field'];
+---
+<ol class="stack" data-stack>
+  {projects.map((p, i) => (
+    <li class="stack__item" style={`--i:${i}`}>
+      <article class:list={['pcard', surfaces[i % surfaces.length]]} data-stack-card>
+        <div class="pcard__copy">
+          <h3 class="pcard__title"><a href={`/work/${p.slug}/`}>{p.title}</a></h3>
+          <p class="pcard__text">{p.summary}</p>
+          <Chips items={p.tags} />
+          <div class="actions">
+            <Button href={`/work/${p.slug}/`} label={pages.home.work.open} magnetic={false} />
+            <a class="link" href={p.links[0].href} target="_blank" rel="noopener noreferrer"><Icon name={p.links[0].icon} />{p.links[0].label}</a>
+          </div>
+        </div>
+        <div class="pcard__media"><Img src={p.cover} alt={p.coverAlt} sizes="(max-width: 60rem) 92vw, 660px" widths={[480, 800, 1320]} /></div>
+      </article>
+    </li>
+  ))}
+</ol>
